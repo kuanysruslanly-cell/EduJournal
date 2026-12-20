@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduJournal — Әрекет журналы</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/students.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="overlay" id="overlay"></div>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Мәзір">☰</button>
+          <div>
+            <div class="page-title">Әрекет журналы</div>
+            <div class="page-subtitle">Барлық оқытушылардың әрекеттері (тек әкімшіге көрінеді)</div>
+          </div>
+        </div>
+        <div class="user-box" id="userBox"></div>
+      </header>
+
+      <section class="table-wrap responsive-cards">
+        <table>
+          <thead><tr><th>Уақыты</th><th>Кім</th><th>Не істеді</th></tr></thead>
+          <tbody id="activityBody"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/extra.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => initActivityPage());</script>
+</body>
+</html>

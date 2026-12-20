@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduJournal — Электрондық журнал</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/journal.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .sheet-wrap { overflow: auto; max-height: 70vh; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
+    .sheet { border-collapse: separate; border-spacing: 0; min-width: 100%; }
+    .sheet th, .sheet td { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 0; white-space: nowrap; }
+    .sheet thead th { position: sticky; top: 0; background: #F8FAFF; z-index: 2; padding: 8px 10px; font-size: 12px; }
+    .sheet .sticky-col { position: sticky; left: 0; background: #fff; z-index: 1; min-width: 220px; padding: 8px 12px; }
+    .sheet thead .sticky-col { background: #F8FAFF; z-index: 3; }
+    .sheet .num-col { min-width: 46px; text-align: center; color: var(--muted); }
+    .sheet .cell-input {
+      width: 76px; border: none; padding: 10px 8px; text-align: center; font: inherit; background: transparent;
+    }
+    .sheet .cell-input:focus { outline: 2px solid var(--primary); outline-offset: -2px; background: #EEF3FE; }
+    .sheet .cell-input.bad { background: #FDECEC; }
+    .sheet .total-cell, .sheet .final-cell { font-weight: 700; text-align: center; padding: 8px 10px; min-width: 90px; }
+    .date-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .date-del { border: none; background: none; cursor: pointer; color: var(--danger); font-size: 14px; }
+    .meta-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; margin-bottom: 14px; }
+    .meta-bar .field { margin: 0; min-width: 150px; }
+    .meta-bar .input { min-width: 0; }
+    .legend { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="overlay" id="overlay"></div>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Мәзір">☰</button>
+          <div>
+            <div class="page-title">Электрондық журнал</div>
+            <div class="page-subtitle">Excel сияқты кесте: ұяшыққа тікелей баға жазыңыз</div>
+          </div>
+        </div>
+        <div class="user-box" id="userBox"></div>
+      </header>
+
+      <section class="toolbar">
+        <select class="select" id="subjectSelect"></select>
+        <select class="select" id="groupSelect"></select>
+        <input class="input search-input" id="searchInput" placeholder="🔍 Студент аты бойынша">
+      </section>
+
+      <section class="card" style="margin-bottom:18px">
+        <div class="meta-bar">
+          <div class="field"><label for="lessonsCount">Сабақтар саны</label>
+            <input class="input" id="lessonsCount" type="number" min="0" step="1"></div>
+          <div class="field"><label for="hoursCount">Сағаттар саны</label>
+            <input class="input" id="hoursCount" type="number" min="0" step="0.5"></div>
+          <button class="btn btn-outline" id="saveMeta">💾 Сақтау</button>
+          <div class="field" style="margin-left:auto"><label for="newDate">Жаңа күн</label>
+            <input class="input" id="newDate" type="date"></div>
+          <button class="btn" id="addDate">➕ Күн қосу</button>
+        </div>
+        <div class="legend">
+          Бағаны 0–100 аралығында жазыңыз. <b>НБ</b> — оқудан қатысқан жоқ (0 балл). Ұяшықты бос қалдырсаңыз, баға өшеді.
+          <b>Жалпы балл</b> — барлық бағалар қосындысы. <b>Баға</b> — жалпы балл ÷ сағаттар саны.
+        </div>
+      </section>
+
+      <section>
+        <div class="sheet-wrap">
+          <table class="sheet" id="sheet">
+            <thead id="sheetHead"></thead>
+            <tbody id="sheetBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="emptyMsg" style="display:none">Пән мен топты таңдаңыз. Студенттер болмаса, алдымен «Студенттер» бөлімінде қосыңыз.</div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/journal.js"></script>
+</body>
+</html>

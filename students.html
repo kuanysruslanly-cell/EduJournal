@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduJournal — Студенттер</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/students.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="overlay" id="overlay"></div>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Мәзір">☰</button>
+          <div>
+            <div class="page-title">Студенттер</div>
+            <div class="page-subtitle">Студенттер тізімі мен профильдері</div>
+          </div>
+        </div>
+        <div class="user-box" id="userBox"></div>
+      </header>
+
+      <section class="toolbar">
+        <input class="input search-input" id="searchInput" placeholder="🔍 Аты, телефон немесе email бойынша">
+        <select class="select" id="groupFilter"></select>
+        <button class="btn" id="addStudentBtn">➕ Студент қосу</button>
+      </section>
+
+      <section class="table-wrap responsive-cards">
+        <table>
+          <thead><tr><th>Аты-жөні</th><th>Топ</th><th>Телефон</th><th>Email</th><th>Әрекет</th></tr></thead>
+          <tbody id="studentsBody"></tbody>
+        </table>
+      </section>
+
+      <section class="section card" id="profileCard" style="display:none"></section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="studentModal">
+    <div class="modal">
+      <div class="modal-title" id="studentModalTitle">Студент қосу</div>
+      <form id="studentForm" novalidate>
+        <div class="field"><label for="sName">Аты-жөні</label>
+          <input class="input" id="sName"><div class="error-text" id="sNameErr"></div></div>
+        <div class="field"><label for="sGroup">Топ</label>
+          <select class="select" id="sGroup"></select><div class="error-text" id="sGroupErr"></div></div>
+        <div class="field"><label for="sPhone">Телефон</label>
+          <input class="input" id="sPhone" placeholder="+7 777 123 45 67"><div class="error-text" id="sPhoneErr"></div></div>
+        <div class="field"><label for="sEmail">Email</label>
+          <input class="input" id="sEmail" type="email" placeholder="ать@edu.kz"><div class="error-text" id="sEmailErr"></div></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelStudent">Бас тарту</button>
+          <button type="submit" class="btn">Сақтау</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="deleteModal">
+    <div class="modal">
+      <div class="modal-title">Студентті өшіру керек пе?</div>
+      <p class="muted">Студенттің бағалары да өшіріледі.</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="cancelDelete">Бас тарту</button>
+        <button class="btn btn-danger" id="confirmDelete">Өшіру</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/students.js"></script>
+</body>
+</html>

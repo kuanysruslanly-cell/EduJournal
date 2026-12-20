@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduJournal — Оқытушылар</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/students.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="overlay" id="overlay"></div>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Мәзір">☰</button>
+          <div>
+            <div class="page-title">Оқытушылар</div>
+            <div class="page-subtitle">Оқытушылар тізімі мен мамандығы</div>
+          </div>
+        </div>
+        <div class="user-box" id="userBox"></div>
+      </header>
+
+      <section class="toolbar">
+        <input class="input search-input" id="searchInput" placeholder="🔍 Оқытушы аты немесе пән бойынша">
+        <button class="btn" id="addTeacherBtn">➕ Оқытушы қосу</button>
+      </section>
+
+      <section class="table-wrap responsive-cards">
+        <table>
+          <thead><tr><th>Аты-жөні</th><th>Пәні</th><th>Телефон</th><th>Email</th><th>Әрекет</th></tr></thead>
+          <tbody id="teachersBody"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="teacherModal">
+    <div class="modal">
+      <div class="modal-title" id="teacherModalTitle">Оқытушы қосу</div>
+      <form id="teacherForm" novalidate>
+        <div class="field"><label for="tName">Аты-жөні</label>
+          <input class="input" id="tName"><div class="error-text" id="tNameErr"></div></div>
+        <div class="field"><label for="tSubject">Пәні</label>
+          <input class="input" id="tSubject"><div class="error-text" id="tSubjectErr"></div></div>
+        <div class="field"><label for="tPhone">Телефон</label>
+          <input class="input" id="tPhone"><div class="error-text" id="tPhoneErr"></div></div>
+        <div class="field"><label for="tEmail">Email</label>
+          <input class="input" id="tEmail"><div class="error-text" id="tEmailErr"></div></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelTeacher">Бас тарту</button>
+          <button type="submit" class="btn">Сақтау</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="deleteModal">
+    <div class="modal">
+      <div class="modal-title" id="deleteTitle">Оқытушыны өшіру керек пе?</div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="cancelDelete">Бас тарту</button>
+        <button class="btn btn-danger" id="confirmDelete">Өшіру</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/extra.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => initTeachersPage());</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduJournal — Есептер</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/journal.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="overlay" id="overlay"></div>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Мәзір">☰</button>
+          <div>
+            <div class="page-title">Есептер</div>
+            <div class="page-subtitle">Үлгерім мен қатысу статистикасы</div>
+          </div>
+        </div>
+        <div class="user-box" id="userBox"></div>
+      </header>
+
+      <section class="grid grid-3" id="reportStats"></section>
+
+      <section class="section grid grid-2">
+        <div class="card">
+          <div class="card-title">Студенттер рейтингі</div>
+          <div id="rankList"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Үлгерім санаттары</div>
+          <div id="categoryList"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="page-actions">
+          <button class="btn" id="exportGrades">📥 Бағалар (CSV)</button>
+          <button class="btn btn-outline" id="exportAttendance">📥 Қатысу (CSV)</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/extra.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => initReportsPage());</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduJournal — Сабақ кестесі</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/journal.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="overlay" id="overlay"></div>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Мәзір">☰</button>
+          <div>
+            <div class="page-title">Сабақ кестесі</div>
+            <div class="page-subtitle" id="scheduleSubtitle">Сіздің сабақтарыңыз</div>
+          </div>
+        </div>
+        <div class="user-box" id="userBox"></div>
+      </header>
+
+      <section class="toolbar">
+        <select class="select" id="teacherFilter" style="max-width:280px; display:none"></select>
+        <button class="btn" id="addLessonBtn">➕ Сабақ қосу</button>
+      </section>
+
+      <section class="timetable" id="timetable"></section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="lessonModal">
+    <div class="modal">
+      <div class="modal-title">Сабақ қосу</div>
+      <form id="lessonForm" novalidate>
+        <div class="field"><label for="lSubject">Пән</label>
+          <select class="select" id="lSubject"></select><div class="error-text" id="lSubjectErr"></div></div>
+        <div class="field"><label for="lGroup">Топ</label>
+          <select class="select" id="lGroup"></select><div class="error-text" id="lGroupErr"></div></div>
+        <div class="field"><label for="lDay">Апта күні</label>
+          <select class="select" id="lDay">
+            <option value="1">Дүйсенбі</option><option value="2">Сейсенбі</option><option value="3">Сәрсенбі</option>
+            <option value="4">Бейсенбі</option><option value="5">Жұма</option><option value="6">Сенбі</option>
+          </select></div>
+        <div class="field"><label for="lStart">Бастау уақыты</label>
+          <input class="input" id="lStart" type="time"><div class="error-text" id="lStartErr"></div></div>
+        <div class="field"><label for="lEnd">Аяқталу уақыты</label>
+          <input class="input" id="lEnd" type="time"><div class="error-text" id="lEndErr"></div></div>
+        <div class="field"><label for="lRoom">Аудитория</label>
+          <input class="input" id="lRoom" placeholder="Мысалы: 201"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelLesson">Бас тарту</button>
+          <button type="submit" class="btn">Сақтау</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="deleteModal">
+    <div class="modal">
+      <div class="modal-title">Сабақты өшіру керек пе?</div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="cancelDelete">Бас тарту</button>
+        <button class="btn btn-danger" id="confirmDelete">Өшіру</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/schedule.js"></script>
+</body>
+</html>

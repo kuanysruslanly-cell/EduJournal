@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduJournal — Баптаулар</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/students.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="overlay" id="overlay"></div>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Мәзір">☰</button>
+          <div>
+            <div class="page-title">Баптаулар</div>
+            <div class="page-subtitle">Аккаунт және интерфейс параметрлері</div>
+          </div>
+        </div>
+        <div class="user-box" id="userBox"></div>
+      </header>
+
+      <section class="grid grid-2">
+        <div class="card fade-up">
+          <div class="card-title">Құпиясөзді өзгерту</div>
+          <form id="pwForm" novalidate>
+            <div class="field"><label for="oldPw">Ескі құпиясөз</label>
+              <input class="input" id="oldPw" type="password"><div class="error-text" id="oldPwErr"></div></div>
+            <div class="field"><label for="newPw">Жаңа құпиясөз</label>
+              <input class="input" id="newPw" type="password"><div class="error-text" id="newPwErr"></div></div>
+            <button type="submit" class="btn" style="width:100%">Өзгерту</button>
+          </form>
+        </div>
+
+        <div class="card fade-up">
+          <div class="card-title">Интерфейс баптаулары</div>
+          <div class="setting-row">
+            <div><strong>Қараңғы режим</strong><div class="muted">Сіздің аккаунтыңызға сақталады</div></div>
+            <label class="switch"><input type="checkbox" id="darkToggle"><span class="slider"></span></label>
+          </div>
+          <div class="setting-row">
+            <div><strong>Анимацияны өшіру</strong><div class="muted">Төмен қуатты құрылғылар үшін</div></div>
+            <label class="switch"><input type="checkbox" id="animToggle"><span class="slider"></span></label>
+          </div>
+          <div class="setting-row">
+            <div><strong>Шығу</strong></div>
+            <button class="btn btn-danger btn-small" id="logoutBtn2">🚪 Шығу</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/extra.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => initSettingsPage());</script>
+</body>
+</html>

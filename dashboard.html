@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduJournal — Басты бет</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="overlay" id="overlay"></div>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Мәзір">☰</button>
+          <div>
+            <div class="page-title">Басты бет</div>
+            <div class="page-subtitle" id="todayText"></div>
+          </div>
+        </div>
+        <div class="user-box" id="userBox"></div>
+      </header>
+
+      <section class="welcome fade-up" id="welcome"></section>
+
+      <section class="section grid grid-4" id="statsGrid"></section>
+
+      <section class="section grid grid-2">
+        <div class="card fade-up">
+          <div class="card-title">Топтар бойынша орташа баға</div>
+          <div class="chart-bars" id="perfChart"></div>
+        </div>
+        <div class="card fade-up">
+          <div class="card-title">Соңғы әрекеттер (кім не істеді)</div>
+          <div id="activityList"></div>
+        </div>
+      </section>
+
+      <section class="section card fade-up">
+        <div class="card-title">Менің сабақ кестем</div>
+        <div id="upcomingList"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

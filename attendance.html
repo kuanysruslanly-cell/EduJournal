@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduJournal — Қатысу</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/journal.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="overlay" id="overlay"></div>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Мәзір">☰</button>
+          <div>
+            <div class="page-title">Қатысу</div>
+            <div class="page-subtitle">Күнделікті сабаққа қатысуды белгілеу</div>
+          </div>
+        </div>
+        <div class="user-box" id="userBox"></div>
+      </header>
+
+      <section class="grid grid-3" id="attStats"></section>
+
+      <section class="section">
+        <div class="toolbar">
+          <input class="input" type="date" id="attDate" style="max-width:220px">
+          <select class="select" id="attGroup" style="max-width:220px"></select>
+          <button class="btn" id="saveAttendance">💾 Сақтау</button>
+        </div>
+        <div class="table-wrap responsive-cards">
+          <table>
+            <thead><tr><th>Студент</th><th>Күйі</th></tr></thead>
+            <tbody id="attBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/attendance.js"></script>
+</body>
+</html>

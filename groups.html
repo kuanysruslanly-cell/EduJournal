@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+
+<html lang="kk">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>EduJournal — Топтар</title>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <link rel="stylesheet" href="css/dashboard.css">
+
+</head>
+
+<body>
+
+  <div class="app">
+
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <main class="main">
+
+      <header class="topbar">
+
+        <div class="topbar-left">
+
+          <button class="menu-toggle" id="menuToggle">☰</button>
+
+          <div>
+
+            <div class="page-title">Топтар</div>
+
+            <div class="page-subtitle">Оқу топтарын басқару</div>
+
+          </div>
+
+        </div>
+
+        <div class="user-box" id="userBox"></div>
+
+      </header>
+
+      <section class="toolbar">
+
+        <input class="input search-input" id="searchInput" placeholder="Топ іздеу...">
+
+        <button class="btn" id="addGroupBtn">➕ Топ қосу</button>
+
+      </section>
+
+      <section class="table-wrap responsive-cards">
+
+        <table>
+
+          <thead>
+
+            <tr>
+
+              <th>Топ атауы</th>
+
+              <th>Студенттер саны</th>
+
+              <th>Әрекет</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody id="groupsBody"></tbody>
+
+        </table>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <div class="modal-backdrop" id="groupModal">
+
+    <div class="modal">
+
+      <div class="modal-title" id="groupModalTitle">Топ қосу</div>
+
+      <form id="groupForm">
+
+        <div class="field">
+
+          <label for="groupName">Топ атауы</label>
+
+          <input class="input" id="groupName" maxlength="20" required>
+
+        </div>
+
+        <div class="modal-actions">
+
+          <button type="button" class="btn btn-outline" id="cancelGroup">Бас тарту</button>
+
+          <button type="submit" class="btn">Сақтау</button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <div class="modal-backdrop" id="deleteGroupModal">
+
+    <div class="modal">
+
+      <div class="modal-title">Топты жою керек пе?</div>
+
+      <p class="muted">Бұл топқа қатысты деректерге әсер етуі мүмкін.</p>
+
+      <div class="modal-actions">
+
+        <button class="btn btn-outline" id="cancelGroupDelete">Бас тарту</button>
+
+        <button class="btn btn-danger" id="confirmGroupDelete">Жою</button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="js/storage.js"></script>
+
+  <script src="js/auth.js"></script>
+
+  <script src="js/main.js"></script>
+
+  <script src="js/groups.js"></script>
+
+</body>
+
+</html>

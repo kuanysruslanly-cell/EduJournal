@@ -1,0 +1,80 @@
+/* dashboard.css — сайдбар, жоғарғы панель және негізгі макет */
+.app { display: flex; min-height: 100vh; }
+
+/* ---------- Сайдбар ---------- */
+.sidebar {
+  width: 260px; background: linear-gradient(180deg, var(--navy) 0%, var(--navy-light) 100%);
+  color: #DCE4F5; position: fixed; top: 0; left: 0; bottom: 0;
+  display: flex; flex-direction: column; padding: 22px 16px; z-index: 100;
+  transition: transform .3s ease;
+}
+.brand { display: flex; align-items: center; gap: 12px; padding: 6px 10px 22px; }
+.brand-logo {
+  width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--primary); color: #fff; font-weight: 800;
+}
+.brand-name { font-size: 19px; font-weight: 700; color: #fff; }
+.nav-list { display: flex; flex-direction: column; gap: 4px; flex: 1; overflow-y: auto; }
+.nav-link {
+  display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 12px;
+  transition: var(--transition); font-size: 15px;
+}
+.nav-link:hover { background: rgba(255,255,255,0.08); color: #fff; transform: translateX(4px); }
+.nav-link.active { background: var(--primary); color: #fff; box-shadow: 0 6px 16px rgba(50,103,233,0.4); }
+.nav-icon { width: 22px; text-align: center; }
+.sidebar-footer { padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1); }
+.btn-logout {
+  width: 100%; padding: 11px; border: 1px solid rgba(255,255,255,0.15); border-radius: 12px;
+  background: transparent; color: #fff; cursor: pointer; transition: var(--transition);
+}
+.btn-logout:hover { background: var(--danger); border-color: var(--danger); }
+
+/* ---------- Негізгі бөлім ---------- */
+.main { flex: 1; margin-left: 260px; padding: 0 28px 40px; min-width: 0; }
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 22px 0; flex-wrap: wrap;
+}
+.topbar-left { display: flex; align-items: center; gap: 14px; }
+.page-title { font-size: 26px; font-weight: 800; }
+.page-subtitle { color: var(--muted); font-size: 14px; }
+.menu-toggle {
+  display: none; width: 44px; height: 44px; border: none; border-radius: 12px;
+  background: #fff; box-shadow: var(--shadow); cursor: pointer; font-size: 20px;
+}
+.user-box { display: flex; align-items: center; gap: 12px; background: #fff; padding: 8px 14px; border-radius: 14px; box-shadow: var(--shadow); }
+.avatar {
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--primary); color: #fff; font-weight: 700;
+}
+.user-name { font-weight: 700; font-size: 14px; }
+.user-role { color: var(--muted); font-size: 12px; }
+.overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 90; }
+.overlay.show { display: block; }
+
+/* ---------- Сетка ---------- */
+.grid { display: grid; gap: 20px; }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.section { margin-top: 24px; }
+.welcome {
+  background: linear-gradient(120deg, var(--primary), #5B8CFF); color: #fff;
+  border-radius: var(--radius); padding: 26px 28px; box-shadow: 0 14px 30px rgba(50,103,233,0.3);
+}
+.welcome h2 { font-size: 24px; margin-bottom: 6px; }
+.welcome p { opacity: .9; }
+
+.list-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.list-item:last-child { border-bottom: none; }
+.muted { color: var(--muted); font-size: 13px; }
+.chart-bars { display: flex; align-items: flex-end; gap: 14px; height: 220px; padding-top: 10px; }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end; }
+.bar {
+  width: 100%; max-width: 56px; border-radius: 10px 10px 4px 4px;
+  background: linear-gradient(180deg, var(--primary), #8BB0FF); transition: height .8s ease;
+}
+.bar-label { font-size: 12px; color: var(--muted); text-align: center; }
+.bar-value { font-size: 12px; font-weight: 700; }
+
+.page-actions { display: flex; gap: 10px; flex-wrap: wrap; }

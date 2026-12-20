@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduJournal — Профиль</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/students.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="overlay" id="overlay"></div>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Мәзір">☰</button>
+          <div>
+            <div class="page-title">Профиль</div>
+            <div class="page-subtitle">Жеке мәліметтеріңіз</div>
+          </div>
+        </div>
+        <div class="user-box" id="userBox"></div>
+      </header>
+
+      <section class="grid grid-2">
+        <div class="card fade-up" id="profileView"></div>
+        <div class="card fade-up">
+          <div class="card-title">Профильді өңдеу</div>
+          <form id="profileForm" novalidate>
+            <div class="field"><label for="pName">Аты-жөні</label>
+              <input class="input" id="pName"><div class="error-text" id="pNameErr"></div></div>
+            <div class="field"><label for="pSubject">Пәні</label>
+              <input class="input" id="pSubject" list="subjectList"><div class="error-text" id="pSubjectErr"></div></div>
+            <div class="field"><label for="pPhone">Телефон</label>
+              <input class="input" id="pPhone"><div class="error-text" id="pPhoneErr"></div></div>
+            <div class="field"><label for="pEmail">Email</label>
+              <input class="input" id="pEmail"><div class="error-text" id="pEmailErr"></div></div>
+            <button type="submit" class="btn" style="width:100%">Сақтау</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/extra.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => initProfilePage());</script>
+</body>
+</html>

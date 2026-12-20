@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduJournal — Пәндер</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/students.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="overlay" id="overlay"></div>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Мәзір">☰</button>
+          <div>
+            <div class="page-title">Пәндер</div>
+            <div class="page-subtitle">Пәндер және оларды беретін оқытушылар</div>
+          </div>
+        </div>
+        <div class="user-box" id="userBox"></div>
+      </header>
+
+      <section class="toolbar">
+        <button class="btn" id="addSubjectBtn">➕ Пән қосу</button>
+      </section>
+
+      <section class="table-wrap responsive-cards">
+        <table>
+          <thead><tr><th>Пән атауы</th><th>Осы пәнді беретін оқытушылар</th></tr></thead>
+          <tbody id="subjectsBody"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="subjectModal">
+    <div class="modal">
+      <div class="modal-title" id="subjectModalTitle">Пән қосу</div>
+      <form id="subjectForm" novalidate>
+        <div class="field"><label for="subName">Пән атауы</label>
+          <input class="input" id="subName"><div class="error-text" id="subNameErr"></div></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelSubject">Бас тарту</button>
+          <button type="submit" class="btn">Сақтау</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/extra.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => initSubjectsPage());</script>
+</body>
+</html>

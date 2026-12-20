@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduJournal — Кіру және тіркелу</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .login-page {
+      min-height: 100vh; display: grid; place-items: center; padding: 20px;
+      background: linear-gradient(135deg, #0F1B33 0%, #1B2B4D 50%, #3267E9 150%);
+    }
+    .login-card {
+      background: #fff; border-radius: 24px; padding: 34px 30px; width: 100%; max-width: 460px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.25); animation: popIn .5s ease;
+    }
+    .login-logo { width: 64px; height: 64px; border-radius: 18px; margin: 0 auto 14px; display: grid; place-items: center; background: var(--primary); color: #fff; font-size: 22px; font-weight: 800; }
+    .login-title { text-align: center; font-size: 24px; font-weight: 800; }
+    .login-sub { text-align: center; color: var(--muted); margin: 4px 0 20px; font-size: 14px; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+    .tab { padding: 10px; border: 1px solid var(--border); border-radius: 12px; background: #fff; cursor: pointer; transition: var(--transition); font-weight: 600; }
+    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .pw-wrap { position: relative; }
+    .pw-toggle { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: none; background: none; cursor: pointer; font-size: 18px; min-height: 36px; padding: 4px 8px; }
+    .check-row { display: flex; align-items: center; gap: 8px; margin: 6px 0 18px; font-size: 14px; color: var(--muted); }
+    .hint { margin-top: 16px; font-size: 13px; color: var(--muted); background: #F4F6FB; padding: 10px; border-radius: 12px; text-align: center; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="login-page">
+    <div class="login-card">
+      <div class="login-logo">EJ</div>
+      <h1 class="login-title">EduJournal</h1>
+      <p class="login-sub">Мұғалімдер мен әкімшілерге арналған электрондық журнал</p>
+
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="login">Кіру</button>
+        <button type="button" class="tab" data-tab="register">Тіркелу</button>
+      </div>
+
+      <!-- КІРУ -->
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="username">Логин</label>
+          <input class="input" id="username" type="text" placeholder="Логиніңіз" autocomplete="username">
+          <div class="error-text" id="usernameError"></div>
+        </div>
+        <div class="field">
+          <label for="password">Құпиясөз</label>
+          <div class="pw-wrap">
+            <input class="input" id="password" type="password" placeholder="Құпиясөзіңіз" autocomplete="current-password">
+            <button type="button" class="pw-toggle" id="togglePw" aria-label="Құпиясөзді көрсету">👁️</button>
+          </div>
+          <div class="error-text" id="passwordError"></div>
+        </div>
+        <label class="check-row"><input type="checkbox" id="remember"> Мені есте сақта</label>
+        <button type="submit" class="btn" style="width:100%">Кіру</button>
+        <div class="error-text" id="formError" style="text-align:center; margin-top:10px"></div>
+      </form>
+
+      <!-- ТІРКЕЛУ (мұғалім өзі тіркеледі) -->
+      <form id="registerForm" class="hidden" novalidate>
+        <div class="field"><label for="rName">Толық аты-жөніңіз</label>
+          <input class="input" id="rName" placeholder="Мысалы: Нұрлан Берікұлы"><div class="error-text" id="rNameErr"></div></div>
+        <div class="field"><label for="rSubject">Пәніңіз</label>
+          <input class="input" id="rSubject" list="subjectList" placeholder="Мысалы: Информатика"><div class="error-text" id="rSubjectErr"></div>
+          <datalist id="subjectList"></datalist></div>
+        <div class="field"><label for="rPhone">Телефон</label>
+          <input class="input" id="rPhone" placeholder="+7 777 123 45 67"><div class="error-text" id="rPhoneErr"></div></div>
+        <div class="field"><label for="rEmail">Email</label>
+          <input class="input" id="rEmail" type="email" placeholder="sizdin@edu.kz"><div class="error-text" id="rEmailErr"></div></div>
+        <div class="field"><label for="rUsername">Логин (өзіңіз ойлап табыңыз)</label>
+          <input class="input" id="rUsername" placeholder="Мысалы: nurlan.b" autocomplete="off"><div class="error-text" id="rUsernameErr"></div></div>
+        <div class="field"><label for="rPassword">Құпиясөз (кемінде 6 таңба)</label>
+          <input class="input" id="rPassword" type="password" autocomplete="new-password"><div class="error-text" id="rPasswordErr"></div></div>
+        <div class="field"><label for="rPassword2">Құпиясөзді қайталаңыз</label>
+          <input class="input" id="rPassword2" type="password" autocomplete="new-password"><div class="error-text" id="rPassword2Err"></div></div>
+        <button type="submit" class="btn" style="width:100%">Тіркелу</button>
+        <div class="error-text" id="regError" style="text-align:center; margin-top:10px"></div>
+      </form>
+
+      <div class="hint">Алғашқы тіркелген аккаунт автоматты түрде әкімші болады.</div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
