@@ -29,7 +29,10 @@ async function renderShell(activePage) {
       .map(item => `<a href="${item.href}" class="nav-link ${item.href === activePage ? 'active' : ''}"><span class="nav-icon">${item.icon}</span><span>${item.label}</span></a>`)
       .join('');
     sidebar.innerHTML = `
-      <div class="brand"><span class="brand-logo">EJ</span><span class="brand-name">EduJournal</span></div>
+      <div class="brand">
+      <img class="brand-logo" src="assets/images/polytech-logo.png" alt="Polytech">
+      <span class="brand-name">EduJournal</span>
+      </div>
       <nav class="nav-list">${links}</nav>
       <div class="sidebar-footer"><button class="btn-logout" id="logoutBtn">🚪 Шығу</button></div>`;
     document.getElementById('logoutBtn').addEventListener('click', logout);
